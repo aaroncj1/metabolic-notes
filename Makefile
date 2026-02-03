@@ -2,8 +2,9 @@ PREFIX ?= $(HOME)/.local
 NOTES_DIR ?= $(HOME)/Work/notes
 SHELL_RC ?= $(HOME)/.bashrc
 NVIM_SITE ?= $(HOME)/.local/share/nvim/site
+UI_DIR ?= $(HOME)/.local/share/metabolic-notes/ui
 
-.PHONY: all install cli nvim aliases uninstall help
+.PHONY: all install cli nvim ui aliases uninstall help
 
 all: cli nvim aliases
 	@echo ""
@@ -29,6 +30,15 @@ nvim:
 	@cp plugin/metabolic.lua $(NVIM_SITE)/plugin/metabolic.lua
 	@echo "nvim → $(NVIM_SITE)/"
 
+ui:
+	@mkdir -p $(PREFIX)/bin
+	@mkdir -p $(UI_DIR)
+	@cp metabolic_ui.py $(UI_DIR)/metabolic_ui.py
+	@cp bin/metabolic-ui $(PREFIX)/bin/metabolic-ui
+	@chmod +x $(PREFIX)/bin/metabolic-ui
+	@echo "ui   → $(PREFIX)/bin/metabolic-ui"
+	@echo "     → $(UI_DIR)/metabolic_ui.py"
+
 aliases:
 	@mkdir -p $(HOME)/.local/share/metabolic-notes
 	@echo "alias nn='note'" > $(HOME)/.local/share/metabolic-notes/aliases
@@ -49,6 +59,7 @@ aliases:
 
 uninstall:
 	@rm -f $(PREFIX)/bin/note
+	@rm -f $(PREFIX)/bin/metabolic-ui
 	@rm -rf $(NVIM_SITE)/lua/metabolic
 	@rm -f $(NVIM_SITE)/plugin/metabolic.lua
 	@rm -rf $(HOME)/.local/share/metabolic-notes
@@ -69,6 +80,7 @@ help:
 	@echo "  all       Install everything (default)"
 	@echo "  cli       Install note script + create notes dirs"
 	@echo "  nvim      Install Neovim plugin"
+	@echo "  ui        Install desktop UI launcher"
 	@echo "  aliases   Add shell aliases to config"
 	@echo "  uninstall Remove cli + nvim (preserves notes)"
 	@echo ""
