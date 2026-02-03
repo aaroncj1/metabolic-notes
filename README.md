@@ -91,6 +91,29 @@ make NOTES_DIR=~/notes         # custom notes location (default: ~/Work/notes)
 | `nt` | List action tags with counts |
 | `nn add <text>` | Quick append to today |
 
+### Desktop UI
+
+A lightweight desktop UI is available (Python + Tkinter).
+
+Run directly from the repo:
+
+```bash
+python3 metabolic_ui.py
+```
+
+Or install a launcher:
+
+```bash
+make ui
+metabolic-ui
+```
+
+Requirements:
+- Python 3
+- Tkinter (Ubuntu/Debian: `sudo apt install python3-tk`)
+
+The UI respects `NOTES_DIR` and uses the same folder structure as the CLI.
+
 ### Neovim Keybindings
 
 | Key | Action |

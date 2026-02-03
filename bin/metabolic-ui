@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+APP_PATH="${METABOLIC_UI_PATH:-}"
+UI_DIR="${UI_DIR:-$HOME/.local/share/metabolic-notes/ui}"
+
+if [[ -z "$APP_PATH" ]]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+  INSTALL_PATH="$UI_DIR/metabolic_ui.py"
+
+  if [[ -f "$INSTALL_PATH" ]]; then
+    APP_PATH="$INSTALL_PATH"
+  else
+    APP_PATH="$REPO_ROOT/metabolic_ui.py"
+  fi
+fi
+
+exec "$PYTHON_BIN" "$APP_PATH"
